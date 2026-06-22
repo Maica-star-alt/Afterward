@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 244 246 248; /* Mist */
+  --bg-elevated: 255 255 255;
+  --ink: 27 31 39;
+  --ink-muted: 91 98 113;
+  --border: 226 229 234;
+  --accent: 201 150 44; /* sealing-wax gold */
+  --accent-text: 138 106 30; /* AA-safe darker gold for text/links */
+  --accent-foreground: 27 31 39;
+  --positive: 63 143 111;
+  --negative: 182 84 60;
+}
+
+.dark {
+  --bg: 14 17 22; /* Ink */
+  --bg-elevated: 22 26 34;
+  --ink: 231 233 238;
+  --ink-muted: 154 161 174;
+  --border: 38 43 53;
+  --accent: 217 169 62;
+  --accent-text: 230 188 100;
+  --accent-foreground: 14 17 22;
+  --positive: 87 173 139;
+  --negative: 204 107 79;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-feature-settings: "ss01" on, "ss02" on;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgb(var(--accent) / 0.25);
+  color: rgb(var(--ink));
+}
+
+/* Visible, high-contrast focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.glass {
+  background-color: rgb(var(--bg-elevated) / 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--border) / 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.6) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
