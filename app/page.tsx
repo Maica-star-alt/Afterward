@@ -1,5 +1,8 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { LoadingScreen } from "@/components/layout/LoadingScreen";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { Hero } from "@/components/sections/Hero";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { About } from "@/components/sections/About";
@@ -14,6 +17,8 @@ import { WaitlistPopup } from "@/components/sections/WaitlistPopup";
 export default function Home() {
   return (
     <>
+      <LoadingScreen />
+      <ScrollProgress />
       <Navbar />
       <main id="main-content">
         <Hero />
@@ -28,6 +33,7 @@ export default function Home() {
       </main>
       <Footer />
       <WaitlistPopup />
+      <BackToTop />
     </>
   );
 }

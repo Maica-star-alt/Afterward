@@ -8,6 +8,10 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { CalibrationScatter } from "@/components/widgets/CalibrationScatter";
 import { fadeUp, stagger } from "@/lib/motion";
 
+function scrollToDemo() {
+  document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+}
+
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
@@ -44,10 +48,10 @@ export function Hero() {
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-4">
-            <Button>
+            <Button onClick={scrollToDemo}>
               Start your first entry <ArrowRight size={16} />
             </Button>
-            <Button variant="ghost">
+            <Button variant="ghost" onClick={scrollToDemo}>
               <PlayCircle size={16} /> Watch a 90-second walkthrough
             </Button>
           </motion.div>

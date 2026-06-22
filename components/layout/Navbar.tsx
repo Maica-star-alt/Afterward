@@ -15,6 +15,10 @@ const links = [
   { href: "#faq", label: "FAQ" },
 ];
 
+function scrollToDemo() {
+  document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -33,17 +37,11 @@ export function Navbar() {
       }`}
     >
       <Container className="flex h-16 items-center justify-between">
-        <a
-          href="#top"
-          className="font-display text-lg tracking-tight text-ink"
-        >
+        <a href="#top" className="font-display text-lg tracking-tight text-ink">
           Afterward
         </a>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-8 md:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
@@ -57,7 +55,9 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
-          <Button size="sm">Start writing</Button>
+          <Button size="sm" onClick={scrollToDemo}>
+            Start writing
+          </Button>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
@@ -95,7 +95,7 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <Button size="sm" className="mt-2 w-full">
+              <Button size="sm" className="mt-2 w-full" onClick={() => { setOpen(false); scrollToDemo(); }}>
                 Start writing
               </Button>
             </Container>
