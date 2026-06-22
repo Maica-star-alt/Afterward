@@ -16,13 +16,15 @@ const columns = [
       { label: "About", href: "#about" },
       { label: "Stories", href: "#testimonials" },
       { label: "Contact", href: "#contact" },
+    { label: "Changelog", href: "/changelog" },
+    { label: "Blog", href: "/blog" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
     ],
   },
 ];

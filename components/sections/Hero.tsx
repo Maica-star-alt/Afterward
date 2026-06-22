@@ -1,11 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { CalibrationScatter } from "@/components/widgets/CalibrationScatter";
+import { TypingPhrase } from "@/components/widgets/TypingPhrase";
+import { LiveCounter } from "@/components/widgets/LiveCounter";
 import { fadeUp, stagger } from "@/lib/motion";
 
 function scrollToDemo() {
@@ -21,18 +24,16 @@ export function Hero() {
       />
       <Container className="relative grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
         <motion.div initial="hidden" animate="show" variants={stagger(0.12)}>
-          <motion.span
-            variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted"
-          >
-            Entry No. 014 — Today, 9:42 AM
-          </motion.span>
+          <motion.div variants={fadeUp}>
+            <LiveCounter />
+          </motion.div>
 
           <motion.h1
             variants={fadeUp}
             className="mt-6 font-display text-4xl leading-[1.08] text-ink text-balance sm:text-5xl lg:text-[3.4rem]"
           >
-            Write down what you believe.
+            Write down what you believe about{" "}
+            <TypingPhrase />
             <br />
             Check it later.
           </motion.h1>
@@ -42,18 +43,18 @@ export function Hero() {
             className="mt-6 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg"
           >
             Afterward is a private journal for the calls you&apos;re not sure
-            about — the hire, the pitch, the move. Log your reasoning and
-            confidence now, get a quiet nudge later, and see exactly where
-            your judgment was sharp and where it wasn&apos;t.
+            about. Log your reasoning and confidence now, get a quiet nudge
+            later, and see exactly where your judgment was sharp and where it
+            wasn&apos;t.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-4">
             <Button onClick={scrollToDemo}>
               Start your first entry <ArrowRight size={16} />
             </Button>
-            <Button variant="ghost" onClick={scrollToDemo}>
-              <PlayCircle size={16} /> Watch a 90-second walkthrough
-            </Button>
+            <ButtonLink href="/signup" variant="secondary">
+              Create free account
+            </ButtonLink>
           </motion.div>
 
           <motion.p variants={fadeUp} className="mt-8 text-xs text-ink-muted">
